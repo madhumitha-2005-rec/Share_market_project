@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Market Intelligence Platform</title>
+    <base href="{{ request.scope.get('root_path', '') }}/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="static/style.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+
+<body>
+    <div class="login-page" id="loginPage">
+        <div class="login-grid">
+            <div class="login-visual">
+                <div class="visual-panel">
+                    <div class="visual-header">
+                        <span class="visual-title">MARKET INSIGHTS</span>
+                        <span class="brand-badge">tradeMe</span>
+                    </div>
+                    <div class="visual-illustration">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP._t3Fc3I75Ss8ICYmlYeItgHaEO?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Market insights dashboard" class="visual-image" />
+                    </div>
+                    <div class="visual-gradient"></div>
+                </div>
+            </div>
+
+            <div class="login-panel">
+                <div class="login-content">
+                    <p class="eyebrow">Instant access to trading from comfort of your home</p>
+                    <h1>Login</h1>
+                    <div class="input-group">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" placeholder="Enter Email" autocomplete="username" />
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" placeholder="Enter Password" autocomplete="current-password" />
+                    </div>
+                    <div class="login-error hidden" id="loginError"></div>
+                    <button class="btn primary" onclick="handleLogin()">Enter</button>
+                    <div class="divider"><span>Or</span></div>
+                    <button class="btn google" onclick="loginWithGoogle()">
+                        <span class="google-icon">G</span>
+                        Continue with Google
+                    </button>
+                    <p class="login-note">Use any credentials to continue.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-app hidden" id="mainApp">
+        <header>
+            <h1>Stock Market Intelligence</h1>
+            <p class="subtitle">Real-time Analysis • AI Predictions • Technical Signals</p>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot"></span>
+                <span class="status-text">Checking data sources...</span>
+            </div>
+        </header>
+
+        <div class="container">
+            <div class="search-section">
+                <input type="text" id="ticker" placeholder="Enter ticker symbol (e.g., AAPL, TSLA)" />
+                <button onclick="analyzeStock()">Analyze</button>
+                <button onclick="analyzeSentiment()" class="secondary">Sentiment Tool</button>
+            </div>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing market data...</p>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div id="results" class="hidden">
+                <div class="card">
+                    <h2 id="companyName"></h2>
+                    <div class="price-display">
+                        <span class="price" id="currentPrice">$0.00</span>
+                        <span class="change" id="priceChange">+0.00 (0.00%)</span>
+                    </div>
+                    <div class="company-details" id="companyDetails"></div>
+                </div>
+
+                <div class="card prediction-card">
+                    <h3>AI Price Prediction</h3>
+                    <div id="predictionDisplay"></div>
+                </div>
+
+                <div class="card sentiment-card">
+                    <h3>Market Sentiment</h3>
+                    <div id="sentimentDisplay"></div>
+                    <div id="newsSection"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Technical Signals</h3>
+                    <div id="technicalSignals"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Risk Assessment</h3>
+                    <div id="riskMetrics"></div>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Price Chart</h3>
+                    <div id="priceChart"></div>
+                </div>
+
+                <div class="card chart-card">
+                    <h3>Technical Indicators</h3>
+                    <div id="indicatorChart"></div>
+                </div>
+            </div>
+
+            <div id="sentimentModal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close" onclick="closeSentimentModal()">&times;</span>
+                    <h2>Financial Text Sentiment Analysis</h2>
+                    <textarea id="sentimentText" placeholder="Paste financial news or text here..."></textarea>
+                    <button onclick="runSentimentAnalysis()">Analyze</button>
+                    <div id="sentimentResult"></div>
+                </div>
+            </div>
+
+            <div class="card trending-card">
+                <h3>Trending Stocks</h3>
+                <div id="trendingStocks"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="static/app.js"></script>
+</body>
+
+</html>
